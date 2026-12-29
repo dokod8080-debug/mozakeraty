@@ -9,7 +9,7 @@
 
     var line = document.createElement('a');
     line.id = 'ezApkLine';
-    line.href = './mozakeraty-341.apk';
+    line.href = './mozakeraty-352.apk';
     line.setAttribute('download', 'mozakeraty.apk');
     line.setAttribute('dir', 'rtl');
     line.textContent = 'تنزيل التطبيق';
