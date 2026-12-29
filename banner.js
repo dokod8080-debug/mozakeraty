@@ -43,16 +43,26 @@
 
     document.body.insertBefore(line, document.body.firstChild);
 
+    /* The build ships the app markup twice; the second copy is an empty leftover
+       that only adds height, which lets the browser scroll the body and push this
+       line off-screen. Hide it so the page is exactly one viewport tall. */
     var apps = document.querySelectorAll('.app');
+    var app = apps[0];
+    for (var i = 1; i < apps.length; i++) apps[i].style.display = 'none';
+
     function fit() {
       var h = line.offsetHeight || 0;
-      for (var i = 0; i < apps.length; i++) {
-        apps[i].style.height = 'calc(100dvh - ' + h + 'px)';
-        apps[i].style.maxHeight = 'calc(100dvh - ' + h + 'px)';
-      }
+      if (!app) return;
+      app.style.height = 'calc(100dvh - ' + h + 'px)';
+      app.style.maxHeight = 'calc(100dvh - ' + h + 'px)';
     }
     fit();
     window.addEventListener('resize', fit);
+
+    /* belt and braces: the body must never scroll */
+    document.addEventListener('scroll', function () {
+      if (document.body.scrollTop) document.body.scrollTop = 0;
+    }, true);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
